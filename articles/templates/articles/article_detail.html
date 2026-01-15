@@ -1,0 +1,22 @@
+<!-- articles/templates/articles/article_detail.html -->
+{% extends 'articles/base.html' %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <h1 class="card-title">{{ article.title }}</h1>
+        <p class="text-muted">
+            Создано: {{ article.created_at|date:"d.m.Y H:i" }}
+            | Статус: {% if article.published %}Опубликовано{% else %}Черновик{% endif %}
+        </p>
+        <hr>
+        <div class="article-content">
+            {{ article.content|linebreaks }}
+        </div>
+        <div class="mt-4">
+            <a href="{% url 'article_edit' article.id %}" class="btn btn-warning">Редактировать</a>
+            <a href="{% url 'article_list' %}" class="btn btn-secondary">Назад к списку</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

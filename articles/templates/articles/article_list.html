@@ -1,0 +1,40 @@
+{% extends 'articles/base.html' %}
+{% block title %}Список статей{% endblock %}
+{% block content %}
+<h1 class="mb-4">Список статей</h1>
+
+{% if articles %}
+<div class="list-group">
+  {% for article in articles %}
+  <div class="list-group-item list-group-item-action">
+    <div class="d-flex w-100 justify-content-between">
+      <h5 class="mb-1">
+        <a href="{% url 'article_detail' article.id %}" class="text-decoration-none">
+          {{ article.title }}
+        </a>
+      </h5>
+      <small class="text-muted">{{ article.created_at|date:"d.m.Y" }}</small>
+    </div>
+    <p class="mb-1">
+      Статус: 
+      <span class="badge {% if article.published %}bg-success{% else %}bg-secondary{% endif %}">
+        {% if article.published %}Опубликовано{% else %}Черновик{% endif %}
+      </span>
+    </p>
+    <div class="mt-2">
+      <a href="{% url 'article_edit' article.id %}" class="btn btn-sm btn-outline-warning">Редактировать</a>
+      <a href="{% url 'article_detail' article.id %}" class="btn btn-sm btn-outline-primary">Подробнее</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">
+  <p>Нет статей. <a href="{% url 'article_create' %}">Создайте первую статью</a></p>
+</div>
+{% endif %}
+
+<div class="mt-4">
+  <a href="{% url 'article_create' %}" class="btn btn-primary">Создать новую статью</a>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'articles/base.html' %}
+{% block title %}{% if mode == 'create' %}Создать{% else %}Редактировать{% endif %} статью{% endblock %}
+{% block content %}
+<h1 class="mb-3">
+  {% if mode == 'create' %}Создать статью{% else %}Редактировать: {{ article.title }}{% endif %}
+</h1>
+
+<form method="post" class="row g-3">
+  {% csrf_token %}
+  <div class="col-12">
+    {{ form.title.label_tag }} {{ form.title }}
+  </div>
+  <div class="col-12">
+    {{ form.slug.label_tag }} {{ form.slug }}
+  </div>
+  <div class="col-12">
+    {{ form.content.label_tag }} {{ form.content }}
+  </div>
+  <div class="col-12 form-check">
+    {{ form.published }} {{ form.published.label_tag }}
+  </div>
+  <div class="col-12">
+    <button type="submit" class="btn btn-success">{% if mode == 'create' %}Создать{% else %}Сохранить{% endif %}</button>
+    <a class="btn btn-outline-secondary" href="{% url 'article_list' %}">Отмена</a>
+  </div>
+</form>
+{% endblock %}
